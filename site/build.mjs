@@ -345,6 +345,12 @@ function shell (page, pages, html, toc, prev, next, playerAvailable) {
 <meta name="description" content="${escapeHtml(desc)}">
 <meta property="og:title" content="${escapeHtml(page.title)}">
 <meta property="og:description" content="${escapeHtml(desc)}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="${SITE_URL}/${page.route ? page.route + '/' : ''}">
+<meta property="og:image" content="${SITE_URL}/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="${BASE}style.css">
 ${playerAvailable ? `<script type="module" src="${BASE}deck-player-element.js"></script>` : ''}
 </head>
@@ -487,6 +493,7 @@ async function build () {
   })
 
   fs.copyFileSync(path.join(HERE, 'style.css'), path.join(OUT, 'style.css'))
+  fs.copyFileSync(path.join(HERE, 'og.jpg'), path.join(OUT, 'og.jpg'))
   writeLlms(pages)
 
   if (playerAvailable) {
